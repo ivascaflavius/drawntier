@@ -1,0 +1,11 @@
+{
+  "name": "drawntier",
+  "version": "3.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Draw a country's outline from memory and get scored on the shape.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

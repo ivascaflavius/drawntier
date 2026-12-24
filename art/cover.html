@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The cover, 1280 × 640. Serve the repository, open this page, and photograph it as cover.png. -->
+<html lang="en" data-theme="dark"><meta charset="utf-8"><title>Cover</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  body { width: 1280px; height: 640px; background: repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 64px), repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 64px), var(--bg); }
+  h1 { position: absolute; left: 72px; top: 208px; font-size: 108px; letter-spacing: -.03em; }
+  h1 span { color: var(--accent); }
+  p { position: absolute; left: 78px; top: 358px; width: 460px; font-size: 30px; color: var(--muted); }
+  canvas { position: absolute; right: 20px; top: 10px; }
+</style>
+<h1>Drawn<span>tier</span></h1>
+<p>Draw a country from memory. How close can you get?</p>
+<canvas></canvas>
+<script src="../vendor/topojson-client.min.js"></script>
+<script type="module">
+  import { buildCountries } from '../js/countries.js';
+  import { bbox, fitTransform, resampleClosed } from '../js/geometry.js';
+  import { readPalette, setupCanvas, tracePath } from '../js/draw.js';
+  import { prepareCountry } from '../js/scoring.js';
+  const data = buildCountries(await (await fetch('../data/countries-110m.json')).json(), topojson);
+  const real = prepareCountry(data.byIso.get('it')).norm;
+  const drawn = resampleClosed(real, 220).map(([x, y], i, all) => {
+    const t = (i / all.length) * Math.PI * 2;
+    return [x + 0.05 * Math.sin(3 * t + 1) + 0.025 * Math.sin(8 * t), y + 0.045 * Math.cos(4 * t) + 0.02 * Math.sin(9 * t)];
+  });
+  const pal = readPalette();
+  const c = setupCanvas(document.querySelector('canvas'), 620);
+  const t = fitTransform(bbox([...real, ...drawn]), 620, 40);
+  c.lineJoin = c.lineCap = 'round';
+  tracePath(c, real, t); c.fillStyle = pal.realFill; c.fill(); c.strokeStyle = pal.real; c.lineWidth = 7; c.stroke();
+  tracePath(c, drawn, t); c.strokeStyle = pal.accent; c.setLineDash([16, 14]); c.stroke();
+  document.documentElement.dataset.ready = '1';
+</script>
+</html>
