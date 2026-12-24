@@ -63,6 +63,7 @@ Every key starts with `borderline:`, the game's first name, so nobody lost their
 
 - Back and Escape take one step: close the dialog, pause the game, return to the menu. Only on the menu does Back leave.
 - The game pauses when the page is hidden. While paused, the map is hidden too, or it would be extra time to look.
+- Music plays from the first turn to the results, and stops for a pause or the menu.
 - The screen stays on during a game, for 5 minutes without a touch.
 - Achievements wait until the turn is over before they show.
 - The saved picture isn't part of a challenge, since it shows the answers.

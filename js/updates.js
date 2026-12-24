@@ -38,6 +38,14 @@ export async function startUpdates(onChange) {
     registration.installing?.addEventListener('statechange', () => changed());
   });
   changed();
+  forgetOldAddress();
+}
+
+// The game used to live at /border-line/. A copy saved there would go on opening
+// offline for ever, because nothing is left at that address to replace it.
+async function forgetOldAddress() {
+  const all = await navigator.serviceWorker.getRegistrations().catch(() => []);
+  all.filter(({ scope }) => new URL(scope).pathname === '/border-line/').forEach((old) => old.unregister());
 }
 
 // The first ever visit has nothing to update from.

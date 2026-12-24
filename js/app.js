@@ -48,7 +48,8 @@ const IN_A_TURN = ['playing', 'guessing', 'pin'];
 
 function settle() {
   keepAwake(app.game && !app.dialog ? 5 : 0);
-  setMusic(IN_A_TURN.includes(app.screen) && !app.dialog);
+  // Through the whole game, so it doesn't stop and start with every drawing.
+  setMusic(!!app.game && app.dialog !== 'pause');
   navigation.refresh();
 }
 

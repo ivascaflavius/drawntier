@@ -1,6 +1,6 @@
 {
   "name": "drawntier",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "license": "MIT",
   "description": "Draw a country's outline from memory and get scored on the shape.",
