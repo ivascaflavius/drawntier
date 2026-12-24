@@ -4,7 +4,7 @@
 
 Draw a country's outline from memory and get scored on how close you came.
 
-### [▶ Play it now](https://ivascaflavius.github.io/border-line/)
+### [▶ Play it now](https://ivascaflavius.github.io/drawntier/)
 
 Nothing to download and no account. It runs in the browser, on phones, tablets and computers, and you can install it from there to play offline. In English and Romanian.
 

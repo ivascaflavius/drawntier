@@ -14,7 +14,7 @@ import { comboLabel, daysInARow, readDaily, showMessage } from './results.js';
 import { beginDaily, beginNormal, carryOn, savedGame, today } from './turns.js';
 
 const PROFILE = 'https://github.com/ivascaflavius';
-const SOURCE = `${PROFILE}/border-line`;
+const SOURCE = `${PROFILE}/drawntier`;
 
 /* ---------- Menu ---------- */
 enter.menu = () => {
